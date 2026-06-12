@@ -1,0 +1,444 @@
+/* =========================
+   СБРОС
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   ОСНОВА
+========================= */
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.hero {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #6b7280;
+    font-size: 1rem;
+}
+
+/* =========================
+   КАРТОЧКИ
+========================= */
+
+.card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 24px;
+
+    box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.card h2 {
+    margin-bottom: 18px;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+/* =========================
+   ФОРМА
+========================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.goal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+
+    background: white;
+
+    font-size: 15px;
+
+    transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* =========================
+   КНОПКИ
+========================= */
+
+button {
+    border: none;
+    cursor: pointer;
+
+    background: #2563eb;
+    color: white;
+
+    padding: 12px 18px;
+    border-radius: 10px;
+
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.secondary-btn {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.secondary-btn:hover {
+    background: #d1d5db;
+}
+
+/* =========================
+   ЦЕЛИ
+========================= */
+
+.goal-info {
+    margin-top: 20px;
+}
+
+.goal-info p {
+    margin-bottom: 10px;
+}
+
+.goal-container {
+    width: 100%;
+    height: 16px;
+
+    background: #e5e7eb;
+
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+#dailyGoalBar {
+    width: 0%;
+    height: 100%;
+
+    border-radius: 999px;
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #60a5fa
+    );
+
+    transition: width 0.4s ease;
+}
+
+/* =========================
+   ЦИТАТА
+========================= */
+
+.quote-card blockquote {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #374151;
+    font-style: italic;
+}
+
+/* =========================
+   ДОСТИЖЕНИЯ
+========================= */
+
+.achievement-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.achievement {
+    background: #ecfeff;
+    color: #0f766e;
+
+    border: 1px solid #a5f3fc;
+
+    padding: 10px 14px;
+
+    border-radius: 999px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================
+   ТАБЛИЦА
+========================= */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #f3f4f6;
+}
+
+th {
+    padding: 14px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 14px;
+    border-top: 1px solid #e5e7eb;
+}
+
+tbody tr:hover {
+    background: #fafafa;
+}
+
+/* =========================
+   СТАТУСЫ
+========================= */
+
+.status-reading {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.status-finished {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.status-paused {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+/* =========================
+   СТАТИСТИКА
+========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.stat-box {
+    background: #f9fafb;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 14px;
+
+    padding: 20px;
+
+    text-align: center;
+}
+
+.stat-box span {
+    display: block;
+
+    font-size: 2rem;
+    font-weight: 700;
+
+    color: #2563eb;
+
+    margin-bottom: 8px;
+}
+
+.stat-box p {
+    color: #6b7280;
+}
+
+/* =========================
+   ГРАФИК
+========================= */
+
+canvas {
+    width: 100%;
+    max-height: 380px;
+}
+
+/* =========================
+   МОДАЛЬНОЕ ОКНО
+========================= */
+
+.modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 450px;
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 18px;
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+}
+
+.modal-content input,
+.modal-content select {
+    margin-bottom: 15px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* =========================
+   УВЕДОМЛЕНИЕ
+========================= */
+
+.notification {
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    background: #111827;
+    color: white;
+
+    padding: 14px 18px;
+
+    border-radius: 10px;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateY(-10px);
+
+    transition: all 0.3s ease;
+
+    z-index: 2000;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   АДАПТИВНОСТЬ
+========================= */
+
+@media (max-width: 900px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .goal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    th,
+    td {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+
+}

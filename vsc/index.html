@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Трекер чтения книг</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="hero">
+            <h1>📚 Трекер чтения книг</h1>
+            <p>Учёт книг, контроль прогресса и мотивация для регулярного чтения</p>
+        </header>
+
+        <!-- Добавление книги -->
+
+        <section class="card">
+
+            <h2>Добавить книгу</h2>
+
+            <form id="bookForm">
+
+                <div class="form-grid">
+
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Название книги"
+                        required>
+
+                    <input
+                        type="text"
+                        id="author"
+                        placeholder="Автор"
+                        required>
+
+                    <input
+                        type="number"
+                        id="pages"
+                        placeholder="Количество страниц"
+                        required>
+
+                </div>
+
+                <button type="submit">
+                    Добавить книгу
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Цели -->
+
+        <section class="card">
+
+            <h2>Цели чтения</h2>
+
+            <div class="goal-grid">
+
+                <div>
+
+                    <label>
+                        Дневная цель (стр.)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="dailyGoalInput"
+                        placeholder="50">
+
+                </div>
+
+                <div>
+
+                    <label>
+                        Недельная цель (стр.)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="weeklyGoalInput"
+                        placeholder="350">
+
+                </div>
+
+            </div>
+
+            <button id="saveGoals">
+                Сохранить цели
+            </button>
+
+            <div class="goal-info">
+
+                <p>
+                    Выполнение дневной цели
+                </p>
+
+                <div class="goal-container">
+                    <div id="dailyGoalBar"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Цитата -->
+
+        <section class="card quote-card">
+
+            <h2>Мотивация</h2>
+
+            <blockquote id="quote">
+                Чтение — лучший способ расширить границы собственного мира.
+            </blockquote>
+
+        </section>
+
+        <!-- Достижения -->
+
+        <section class="card">
+
+            <h2>Достижения</h2>
+
+            <div id="achievements" class="achievement-list">
+
+                <div class="achievement">
+                    Пока достижений нет
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Фильтр -->
+
+        <section class="card">
+
+            <h2>Фильтр книг</h2>
+
+            <select id="filter">
+
+                <option value="all">
+                    Все книги
+                </option>
+
+                <option value="читаю">
+                    Читаю
+                </option>
+
+                <option value="закончил">
+                    Закончил
+                </option>
+
+                <option value="отложил">
+                    Отложил
+                </option>
+
+            </select>
+
+        </section>
+
+        <!-- Таблица -->
+
+        <section class="card">
+
+            <h2>Моя библиотека</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Название</th>
+                            <th>Автор</th>
+                            <th>Прогресс</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="booksTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Статистика -->
+
+        <section class="card">
+
+            <h2>Статистика</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-box">
+
+                    <span id="completedBooks">
+                        0
+                    </span>
+
+                    <p>
+                        Завершённых книг
+                    </p>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <span id="totalPages">
+                        0
+                    </span>
+
+                    <p>
+                        Прочитано страниц
+                    </p>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <span id="readingSpeed">
+                        0
+                    </span>
+
+                    <p>
+                        стр./день
+                    </p>
+
+                </div>
+
+            </div>
+
+            <canvas id="statsChart"></canvas>
+
+        </section>
+
+    </div>
+
+    <!-- Модальное окно -->
+
+    <div
+        class="modal"
+        id="progressModal">
+
+        <div class="modal-content">
+
+            <h3>
+                Обновить прогресс
+            </h3>
+
+            <input
+                type="number"
+                id="progressInput"
+                placeholder="Прочитано страниц">
+
+            <select id="statusSelect">
+
+                <option value="читаю">
+                    Читаю
+                </option>
+
+                <option value="закончил">
+                    Закончил
+                </option>
+
+                <option value="отложил">
+                    Отложил
+                </option>
+
+            </select>
+
+            <div class="modal-buttons">
+
+                <button id="saveProgress">
+                    Сохранить
+                </button>
+
+                <button
+                    class="secondary-btn"
+                    id="closeModal">
+
+                    Отмена
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Уведомление -->
+
+    <div
+        id="notification"
+        class="notification">
+
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
